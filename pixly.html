@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>Pixly | Where Local Meets Digital</title>
+
+<!-- Security hardening: limits referrer leakage and restricts which origins
+this page may load active/passive content from. Note: frame-ancestors
+and some other directives are ignored when set via <meta> — those must
+be set as real HTTP response headers by the host (see deployment notes). -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- script-src now includes 'unsafe-inline' so the page's own inline
+Tailwind config and scroll-reveal script (further down) can run.
+They used to live in separate assets/*.js files — when those files
+weren't hosted alongside this page, the whole middle of the site
+rendered blank. Everything now lives in this one file instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+
+<!-- Tailwind CSS (Play/browser CDN build). Note: this build is documented by
+Tailwind as not intended for production — see security report for the
+recommended production build. -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+// Inlined (was assets/tailwind-config.js). This file defines the custom
+// "ink / bone / gold / card / line" color palette and the display font
+// that classes like bg-ink, text-gold and font-display rely on throughout
+// the page. When it lived in a separate file that wasn't uploaded/hosted
+// alongside the HTML, those classes silently did nothing.
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+ink: '#0A0908',
+bone: '#EDE8DD',
+card: '#131110',
+line: '#28221A',
+gold: {
+DEFAULT: '#D4AF37',
+light: '#F1D888',
+dim: '#8C7226',
+},
+},
+fontFamily: {
+display: ['"Cormorant Garamond"', 'ui-serif', 'serif'],
+sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+},
+keyframes: {
+floatIcon: {
+'0%, 100%': { transform: 'translateY(0)' },
+'50%': { transform: 'translateY(-6px)' },
+},
+},
+animation: {
+float: 'floatIcon 3s ease-in-out infinite',
+},
+},
+},
+};
+</script>
+
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<!-- TODO: add integrity="sha384-..." once you've generated the correct hash
+for this exact file/version (see report — do not guess this value). -->
+
+<!-- Google Fonts: Cormorant Garamond (display) + Inter (body) -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+html {
+-webkit-text-size-adjust: 100%;
+text-size-adjust: 100%;
+overflow-x: hidden;
+}
+
+body {
+background-color: #0A0908;
+color: #EDE8DD;
+font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+overflow-x: hidden;
+}
+
+a, button {
+-webkit-tap-highlight-color: transparent;
+touch-action: manipulation;
+}
+
+.crisp-nav {
+background-color: rgba(10, 9, 8, 0.92);
+border-bottom: 1px solid #28221A;
+backdrop-filter: blur(10px);
+-webkit-backdrop-filter: blur(10px); /* Better Safari/iOS support */
+}
+
+.pro-card {
+background-color: #131110;
+border: 1px solid #28221A;
+transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pro-card:hover {
+transform: translateY(-6px);
+border-color: #D4AF37;
+box-shadow: 0 20px 40px -20px rgba(212, 175, 55, 0.35);
+}
+
+.gold-text {
+background: linear-gradient(120deg, #F1D888 0%, #D4AF37 50%, #8C7226 100%);
+-webkit-background-clip: text;
+background-clip: text;
+color: transparent;
+}
+
+.reveal {
+opacity: 0;
+transform: translateY(30px);
+transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.active {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* Pixel motif — scattered dots, echoes the logo's pixel origin */
+.pixel-field {
+position: absolute;
+inset: 0;
+pointer-events: none;
+overflow: hidden;
+}
+
+.pixel-dot {
+position: absolute;
+width: 4px;
+height: 4px;
+background: #D4AF37;
+opacity: 0.35;
+}
+
+/* 3D Logo Animation Styles - Highly Compatible */
+.logo-container {
+perspective: 1000px;
+}
+
+.logo-3d {
+animation: float3d 6s ease-in-out infinite;
+transform-style: preserve-3d;
+will-change: transform;
+}
+
+@keyframes float3d {
+0%, 100% {
+transform: rotateX(0deg) rotateY(0deg) translateY(0);
+}
+25% {
+transform: rotateX(12deg) rotateY(15deg) translateY(-4px);
+}
+75% {
+transform: rotateX(-12deg) rotateY(-15deg) translateY(4px);
+}
+}
+
+/* Plain-CSS fallback for the icon float animation, in case the Tailwind
+config above ever fails to apply for any reason. */
+.animate-float {
+animation: floatIcon 3s ease-in-out infinite;
+}
+@keyframes floatIcon {
+0%, 100% { transform: translateY(0); }
+50% { transform: translateY(-6px); }
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0A0908; }
+::-webkit-scrollbar-thumb { background: #28221A; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+
+/* Globe canvas sits behind the hero copy, never intercepts input. */
+#pixly-globe-wrap {
+pointer-events: none;
+}
+#pixlyGlobe {
+display: block;
+width: 100%;
+height: 100%;
+}
+
+/* Respect the OS-level "reduce motion" setting: stop the logo spin, the
+icon float, the WhatsApp ping ring, and (via JS) the globe's rotation. */
+@media (prefers-reduced-motion: reduce) {
+.logo-3d, .animate-float, .animate-ping {
+animation: none !important;
+}
+}
+</style>
+</head>
+
+<body class="antialiased overflow-x-hidden">
+
+<!-- ============================================================ -->
+<!-- NAVBAR -->
+<!-- ============================================================ -->
+<header class="fixed top-0 w-full z-50 crisp-nav transition-all duration-300">
+<div class="max-w-7xl mx-auto px-6 lg:px-8 h-24 flex items-center justify-between">
+
+<!-- Animated 3D Logo Image with Mobile Fallback -->
+<div class="flex items-center gap-3 logo-container">
+<div class="w-12 h-12 md:w-14 md:h-14 relative logo-3d rounded-xl overflow-hidden border border-gold/30 shadow-lg shadow-gold/20">
+<!-- If the image fails to load, it hides itself and shows the SVG fallback -->
+<img src="logo.webp" alt="Pixly Logo" class="absolute inset-0 w-full h-full object-cover" onerror="this.onerror=null; this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+<svg class="hidden absolute inset-0 w-full h-full p-2 bg-ink" viewBox="0 0 100 100" fill="none">
+<path d="M20 15 L20 85 M20 50 L48 50" stroke="#D4AF37" stroke-width="7" stroke-linecap="square"/>
+<path d="M48 15 L48 85 M48 20 Q80 20 80 45 Q80 65 48 65" stroke="#D4AF37" stroke-width="7" stroke-linecap="square" fill="none"/>
+</svg>
+</div>
+<span class="text-2xl font-display font-semibold text-bone tracking-wide">Pixly</span>
+</div>
+
+<nav class="hidden md:flex items-center space-x-10 text-sm font-medium text-bone/60">
+<a href="#about" class="hover:text-gold transition-colors">About</a>
+<a href="#services" class="hover:text-gold transition-colors">Services</a>
+<a href="#pricing" class="hover:text-gold transition-colors">Pricing</a>
+</nav>
+
+<a
+href="https://wa.me/918780362679?text=Hi%20Pixly%2C%20I%27d%20like%20to%20discuss%20my%20business."
+target="_blank" rel="noopener noreferrer"
+class="hidden md:flex items-center space-x-2 bg-transparent hover:bg-gold/10 border border-gold/40 text-gold px-6 py-2.5 rounded-full font-semibold text-sm transition-all">
+<i class="fa-brands fa-whatsapp text-lg"></i>
+<span>Connect</span>
+</a>
+
+</div>
+</header>
+
+<!-- ============================================================ -->
+<!-- HERO -->
+<!-- ============================================================ -->
+<section id="about" class="relative pt-40 pb-24 md:pt-56 md:pb-36 flex flex-col items-center justify-center min-h-screen scroll-mt-24 text-center px-4 overflow-hidden">
+
+<!-- Ambient gold glow -->
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_25%,rgba(212,175,55,0.14),transparent_55%)]"></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 3D GOLD GLOBE — hero backdrop. A dot/wireframe globe drawn on -->
+<!-- a <canvas> (see script near the end of <body>). Deliberately -->
+<!-- vanilla JS + Canvas 2D, no Three.js/CDN: it echoes the -->
+<!-- "pixel-dot" motif already used below, needs no new CSP -->
+<!-- origins, and can't fail to load like an external script could. -->
+<!-- Decorative only: aria-hidden, pointer-events disabled. -->
+<!-- ============================================================ -->
+<div class="absolute inset-0 z-0 flex items-center justify-center" aria-hidden="true">
+<div id="pixly-globe-wrap" class="w-[280px] h-[280px] sm:w-[380px] sm:h-[380px] md:w-[480px] md:h-[480px] lg:w-[580px] lg:h-[580px] opacity-40 sm:opacity-45 md:opacity-50">
+<canvas id="pixlyGlobe"></canvas>
+</div>
+</div>
+
+<!-- Pixel field signature -->
+<div class="pixel-field">
+<div class="pixel-dot" style="top:18%; left:12%;"></div>
+<div class="pixel-dot" style="top:28%; left:82%;"></div>
+<div class="pixel-dot" style="top:60%; left:8%;"></div>
+<div class="pixel-dot" style="top:70%; left:88%;"></div>
+<div class="pixel-dot" style="top:40%; left:92%;"></div>
+<div class="pixel-dot" style="top:15%; left:50%;"></div>
+</div>
+
+<div class="relative z-10 reveal">
+
+<span class="inline-flex items-center space-x-2 border border-gold/40 bg-gold/10 text-gold px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-[0.2em] mb-8">
+<i class="fa-solid fa-star"></i>
+<span>Local & Digital Marketing</span>
+</span>
+
+<h1 class="text-5xl md:text-7xl font-display font-semibold text-bone tracking-tight max-w-4xl mx-auto leading-[1.1]">
+Where Local Meets
+<span class="gold-text">Digital Precision</span>
+</h1>
+
+<p class="mt-8 text-lg md:text-xl text-bone/60 max-w-2xl mx-auto font-light leading-relaxed">
+Pixly builds high-converting digital presence and steady local growth for businesses that want to be found, trusted, and chosen.
+</p>
+
+<div class="mt-12 flex flex-col sm:flex-row items-center justify-center gap-5">
+<a
+href="https://wa.me/918780362679?text=Hi%20Pixly%2C%20I%27d%20like%20to%20get%20started."
+target="_blank" rel="noopener noreferrer"
+class="group w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 font-semibold text-ink transition-all duration-200 bg-gold rounded-full hover:bg-gold-light shadow-lg shadow-gold/20">
+Get Started
+<i class="fa-solid fa-arrow-right ml-3 transform group-hover:translate-x-1 transition-transform"></i>
+</a>
+
+<a
+href="mailto:pixly.here@gmail.com?subject=Interested%20in%20Pixly%20Services&body=Hi%20Pixly%2C%0A%0AI%27m%20interested%20in%20your%20services%20and%20would%20like%20to%20know%20more%20about%20pricing%20and%20details.%0A%0AThank%20you."
+class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 font-semibold text-bone transition-all duration-200 bg-card border border-line rounded-full hover:border-gold/50">
+<i class="fa-regular fa-envelope mr-3"></i>
+Email Us
+</a>
+</div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ONE-TIME SERVICES -->
+<!-- ============================================================ -->
+<section id="services" class="py-24 relative border-t border-line bg-card/40 scroll-mt-24">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+<div class="text-center max-w-3xl mx-auto mb-20 reveal">
+<span class="text-gold text-xs font-semibold uppercase tracking-[0.25em]">Setup & Projects</span>
+<h2 class="mt-4 text-4xl font-display font-semibold text-bone">One-Time Services</h2>
+<p class="mt-4 text-bone/50 text-lg font-light">Foundational digital groundwork, built once and built right.</p>
+</div>
+
+<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+<div class="pro-card p-8 rounded-2xl reveal">
+<div class="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center mb-6 border border-gold/30 text-gold text-xl animate-float">
+<i class="fa-brands fa-google"></i>
+</div>
+<h3 class="font-semibold text-xl text-bone mb-2">Google Business Setup</h3>
+<p class="text-sm text-bone/50 mb-6 font-light leading-relaxed">Profile setup/claim, geotagged photos, menu mapping, and targeted keyword optimization.</p>
+<a href="https://wa.me/918780362679?text=Hi%20Pixly%2C%20I%27m%20interested%20in%20your%20Google%20Business%20Setup%20service." target="_blank" rel="noopener noreferrer"
+class="mt-6 w-full inline-flex items-center justify-center gap-2 bg-gold/5 hover:bg-gold border border-gold/30 text-gold hover:text-ink px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300">
+<i class="fa-brands fa-whatsapp text-lg"></i><span>Enquire Now</span>
+</a>
+</div>
+
+<div class="pro-card p-8 rounded-2xl reveal">
+<div class="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center mb-6 border border-gold/30 text-gold text-xl animate-float" style="animation-delay:0.4s;">
+<i class="fa-solid fa-pen-nib"></i>
+</div>
+<h3 class="font-semibold text-xl text-bone mb-2">Brand Identity Starter</h3>
+<p class="text-sm text-bone/50 mb-6 font-light leading-relaxed">2 premium logo concepts, high-res vector files, and tailored social media avatars.</p>
+<a href="https://wa.me/918780362679?text=Hi%20Pixly%2C%20I%27m%20interested%20in%20your%20Brand%20Identity%20Starter%20service." target="_blank" rel="noopener noreferrer"
+class="mt-6 w-full inline-flex items-center justify-center gap-2 bg-gold/5 hover:bg-gold border border-gold/30 text-gold hover:text-ink px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300">
+<i class="fa-brands fa-whatsapp text-lg"></i><span>Enquire Now</span>
+</a>
+</div>
+
+<div class="pro-card p-8 rounded-2xl reveal">
+<div class="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center mb-6 border border-gold/30 text-gold text-xl animate-float" style="animation-delay:0.8s;">
+<i class="fa-solid fa-layer-group"></i>
+</div>
+<h3 class="font-semibold text-xl text-bone mb-2">Marketing Collateral</h3>
+<p class="text-sm text-bone/50 mb-6 font-light leading-relaxed">Professional business cards, letterheads, and modern flyer/menu design.</p>
+<a href="https://wa.me/918780362679?text=Hi%20Pixly%2C%20I%27m%20interested%20in%20your%20Marketing%20Collateral%20service." target="_blank" rel="noopener noreferrer"
+class="mt-6 w-full inline-flex items-center justify-center gap-2 bg-gold/5 hover:bg-gold border border-gold/30 text-gold hover:text-ink px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300">
+<i class="fa-brands fa-whatsapp text-lg"></i><span>Enquire Now</span>
+</a>
+</div>
+
+<div class="pro-card p-8 rounded-2xl reveal">
+<div class="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center mb-6 border border-gold/30 text-gold text-xl animate-float" style="animation-delay:0.2s;">
+<i class="fa-solid fa-laptop-code"></i>
+</div>
+<h3 class="font-semibold text-xl text-bone mb-2">Single-Page Website</h3>
+<p class="text-sm text-bone/50 mb-6 font-light leading-relaxed">High-converting mobile landing page, WhatsApp click-to-chat, and map integration.</p>
+<a href="https://wa.me/918780362679?text=Hi%20Pixly%2C%20I%27m%20interested%20in%20your%20Single-Page%20Website%20service." target="_blank" rel="noopener noreferrer"
+class="mt-6 w-full inline-flex items-center justify-center gap-2 bg-gold/5 hover:bg-gold border border-gold/30 text-gold hover:text-ink px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300">
+<i class="fa-brands fa-whatsapp text-lg"></i><span>Enquire Now</span>
+</a>
+</div>
+
+<div class="pro-card p-8 rounded-2xl reveal">
+<div class="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center mb-6 border border-gold/30 text-gold text-xl animate-float" style="animation-delay:0.6s;">
+<i class="fa-brands fa-meta"></i>
+</div>
+<h3 class="font-semibold text-xl text-bone mb-2">Meta Ads Kickstart</h3>
+<p class="text-sm text-bone/50 mb-6 font-light leading-relaxed">Ad account setup, tracking pixel installation, local targeting, and 2 initial creatives.</p>
+<a href="https://wa.me/918780362679?text=Hi%20Pixly%2C%20I%27m%20interested%20in%20your%20Meta%20Ads%20Kickstart%20service." target="_blank" rel="noopener noreferrer"
+class="mt-6 w-full inline-flex items-center justify-center gap-2 bg-gold/5 hover:bg-gold border border-gold/30 text-gold hover:text-ink px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300">
+<i class="fa-brands fa-whatsapp text-lg"></i><span>Enquire Now</span>
+</a>
+</div>
+
+<div class="pro-card p-8 rounded-2xl reveal">
+<div class="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center mb-6 border border-gold/30 text-gold text-xl animate-float" style="animation-delay:1s;">
+<i class="fa-brands fa-whatsapp"></i>
+</div>
+<h3 class="font-semibold text-xl text-bone mb-2">WhatsApp Automation</h3>
+<p class="text-sm text-bone/50 mb-6 font-light leading-relaxed">Business profile setup, digital product catalog, and intelligent welcome/away messages.</p>
+<a href="https://wa.me/918780362679?text=Hi%20Pixly%2C%20I%27m%20interested%20in%20your%20WhatsApp%20Automation%20service." target="_blank" rel="noopener noreferrer"
+class="mt-6 w-full inline-flex items-center justify-center gap-2 bg-gold/5 hover:bg-gold border border-gold/30 text-gold hover:text-ink px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300">
+<i class="fa-brands fa-whatsapp text-lg"></i><span>Enquire Now</span>
+</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PRICING / RETAINERS -->
+<!-- ============================================================ -->
+<section id="pricing" class="py-24 relative bg-ink scroll-mt-24">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+<div class="text-center max-w-3xl mx-auto mb-20 reveal">
+<span class="text-gold text-xs font-semibold uppercase tracking-[0.25em]">Retainers</span>
+<h2 class="mt-4 text-4xl font-display font-semibold text-bone">Monthly Growth Plans</h2>
+<p class="mt-4 text-bone/50 text-lg font-light">Sustained digital presence through active, ongoing management.</p>
+</div>
+
+<div class="grid lg:grid-cols-3 gap-8 items-center">
+
+<!-- Basic -->
+<div class="pro-card p-10 rounded-3xl reveal">
+<h4 class="text-lg font-semibold text-bone/60 uppercase tracking-wide">Basic Local Reach</h4>
+<ul class="mt-8 space-y-4 text-sm font-light text-bone/70">
+<li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold mt-1"></i><span>Google Business Profile Optimization</span></li>
+<li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold mt-1"></i><span>8 Branded Static Creatives</span></li>
+<li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold mt-1"></i><span>1 Monthly WhatsApp Broadcast Template</span></li>
+</ul>
+<a href="https://wa.me/918780362679?text=Hi%20Pixly%2C%20I%27m%20interested%20in%20the%20Basic%20Local%20Reach%20plan." target="_blank" rel="noopener noreferrer"
+class="mt-10 block w-full text-center bg-transparent hover:bg-gold/10 text-bone font-semibold py-4 rounded-xl transition-all border border-line">
+Select Plan
+</a>
+</div>
+
+<!-- Pro / Most Popular -->
+<div class="pro-card p-10 rounded-3xl border-gold/50 relative transform lg:-translate-y-4 reveal z-10 bg-card shadow-2xl shadow-gold/10">
+<div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-gold-dim via-gold to-gold-dim rounded-t-3xl"></div>
+<span class="absolute top-6 right-8 bg-gold text-ink text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider">Most Popular</span>
+<h4 class="text-lg font-semibold text-bone uppercase tracking-wide">Local Growth & Meta Ads</h4>
+<ul class="mt-8 space-y-4 text-sm font-light text-bone/80">
+<li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold mt-1"></i><span>GBP Active Weekly Rank Tracking</span></li>
+<li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold mt-1"></i><span>10 Static Creatives + 4 Reels/Shorts</span></li>
+<li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold mt-1"></i><span>Meta Ads Management (Lead Gen)</span></li>
+<li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold mt-1"></i><span>Multilingual Copy (Guj/Hin/Eng)</span></li>
+</ul>
+<a href="https://wa.me/918780362679?text=Hi%20Pixly%2C%20I%27m%20interested%20in%20the%20Local%20Growth%20%26%20Meta%20Ads%20plan." target="_blank" rel="noopener noreferrer"
+class="mt-10 block w-full text-center bg-gold hover:bg-gold-light text-ink font-bold py-4 rounded-xl transition-all">
+Initiate Growth
+</a>
+</div>
+
+<!-- Elite -->
+<div class="pro-card p-10 rounded-3xl reveal">
+<h4 class="text-lg font-semibold text-bone/60 uppercase tracking-wide">Full Digital Takeover</h4>
+<ul class="mt-8 space-y-4 text-sm font-light text-bone/70">
+<li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold mt-1"></i><span>Everything in Local Growth</span></li>
+<li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold mt-1"></i><span>12 Creatives + 8 High-Impact Reels</span></li>
+<li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold mt-1"></i><span>Full WhatsApp Automation & Broadcasts</span></li>
+<li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold mt-1"></i><span>Influencer & Local Creator Coordination</span></li>
+</ul>
+<a href="https://wa.me/918780362679?text=Hi%20Pixly%2C%20I%27m%20interested%20in%20the%20Full%20Digital%20Takeover%20plan." target="_blank" rel="noopener noreferrer"
+class="mt-10 block w-full text-center bg-transparent hover:bg-gold/10 text-bone font-semibold py-4 rounded-xl transition-all border border-line">
+Select Plan
+</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- FLOATING CONTACT STACK (left side, vertical) -->
+<!-- One WhatsApp icon only, plus Email and Instagram beneath it. -->
+<!-- padding-bottom uses env(safe-area-inset-bottom) so it clears -->
+<!-- the home-indicator/gesture bar on iOS and Android. -->
+<!-- ============================================================ -->
+<div class="fixed left-5 md:left-8 bottom-8 z-50 flex flex-col items-center gap-4" style="padding-bottom: env(safe-area-inset-bottom);">
+
+<a href="https://wa.me/918780362679?text=Hi%20Pixly%2C%20I%27m%20interested%20in%20your%20services.%20Please%20share%20the%20available%20services%20and%20pricing."
+target="_blank" rel="noopener noreferrer" aria-label="Chat with Pixly on WhatsApp"
+class="group relative flex items-center justify-center">
+<span class="absolute inset-0 rounded-full bg-gold/50 animate-ping opacity-40"></span>
+<div class="relative bg-gold hover:bg-gold-light text-ink w-14 h-14 rounded-full flex items-center justify-center text-2xl shadow-lg shadow-gold/30 transition-transform group-hover:scale-110">
+<i class="fa-brands fa-whatsapp"></i>
+</div>
+</a>
+
+<a href="tel:+918780504614" aria-label="Call Pixly"
+class="group flex items-center justify-center bg-card hover:bg-gold border border-gold/40 text-gold hover:text-ink w-12 h-12 rounded-full text-lg shadow-lg shadow-black/30 transition-all group-hover:scale-110">
+<i class="fa-solid fa-phone"></i>
+</a>
+
+<a href="mailto:pixly.here@gmail.com?subject=Interested%20in%20Pixly%20Services&body=Hi%20Pixly%2C%0A%0AI%27m%20interested%20in%20your%20services%20and%20would%20like%20to%20know%20more%20about%20pricing%20and%20details.%0A%0AThank%20you."
+aria-label="Email Pixly"
+class="group flex items-center justify-center bg-card hover:bg-gold border border-gold/40 text-gold hover:text-ink w-12 h-12 rounded-full text-lg shadow-lg shadow-black/30 transition-all group-hover:scale-110">
+<i class="fa-regular fa-envelope"></i>
+</a>
+
+<a href="https://instagram.com/pixly_here" target="_blank" rel="noopener noreferrer" aria-label="Pixly on Instagram"
+class="group flex items-center justify-center bg-card hover:bg-gold border border-gold/40 text-gold hover:text-ink w-12 h-12 rounded-full text-lg shadow-lg shadow-black/30 transition-all group-hover:scale-110">
+<i class="fa-brands fa-instagram"></i>
+</a>
+
+</div>
+
+<!-- ============================================================ -->
+<!-- FOOTER -->
+<!-- ============================================================ -->
+<footer class="border-t border-line bg-ink py-12 relative z-10">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center md:items-start justify-between gap-8">
+
+<!-- Animated 3D Logo Image in Footer with Fallback -->
+<div class="flex items-center gap-3 logo-container">
+<div class="w-10 h-10 md:w-12 md:h-12 relative logo-3d rounded-xl overflow-hidden border border-gold/30">
+<img src="logo.webp" alt="Pixly Logo" class="absolute inset-0 w-full h-full object-cover" onerror="this.onerror=null; this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+<svg class="hidden absolute inset-0 w-full h-full p-1.5 bg-ink" viewBox="0 0 100 100" fill="none">
+<path d="M20 15 L20 85 M20 50 L48 50" stroke="#D4AF37" stroke-width="7" stroke-linecap="square"/>
+<path d="M48 15 L48 85 M48 20 Q80 20 80 45 Q80 65 48 65" stroke="#D4AF37" stroke-width="7" stroke-linecap="square" fill="none"/>
+</svg>
+</div>
+<span class="text-xl font-display font-semibold text-bone">Pixly</span>
+</div>
+
+<!-- Vertical Contact Links -->
+<div class="flex flex-col items-center md:items-start gap-4 text-sm font-medium mt-6 md:mt-0">
+<a href="mailto:pixly.here@gmail.com?subject=Interested%20in%20Pixly%20Services&body=Hi%20Pixly%2C%0A%0AI%27m%20interested%20in%20your%20services%20and%20would%20like%20to%20know%20more%20about%20pricing%20and%20details.%0A%0AThank%20you."
+class="text-bone/50 hover:text-gold transition-colors flex items-center gap-2">
+<i class="fa-regular fa-envelope w-4 text-center"></i>
+pixly.here@gmail.com
+</a>
+
+<a href="tel:+918780504614" class="text-bone/50 hover:text-gold transition-colors flex items-center gap-2">
+<i class="fa-solid fa-phone w-4 text-center"></i>
++91 8780504614
+</a>
+
+<a href="https://instagram.com/pixly_here" target="_blank" rel="noopener noreferrer" class="text-bone/50 hover:text-gold transition-colors flex items-center gap-2">
+<i class="fa-brands fa-instagram w-4 text-center"></i>
+@pixly_here
+</a>
+</div>
+
+</div>
+</footer>
+
+<!-- Fallback for the rare case JS is disabled: content stays visible -->
+<noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+
+<!-- ============================================================ -->
+<!-- SCROLL REVEAL LOGIC -->
+<!-- This used to be a separate assets/reveal.js file. Every element -->
+<!-- with the "reveal" class starts hidden (opacity: 0) in the CSS -->
+<!-- above and only becomes visible once this script adds "active" -->
+<!-- to it. When that file wasn't hosted next to the HTML, the -->
+<!-- script never ran, so the hero, services and pricing sections -->
+<!-- (everything using "reveal") stayed invisible forever — which -->
+<!-- is exactly the "blank in the middle" bug. It's now inlined so -->
+<!-- this one file is fully self-contained. -->
+<!-- ============================================================ -->
+<script>
+(function () {
+var items = document.querySelectorAll('.reveal');
+if (!items.length) return;
+
+if (!('IntersectionObserver' in window)) {
+items.forEach(function (el) { el.classList.add('active'); });
+return;
+}
+
+var observer = new IntersectionObserver(function (entries) {
+entries.forEach(function (entry) {
+if (entry.isIntersecting) {
+entry.target.classList.add('active');
+observer.unobserve(entry.target);
+}
+});
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+items.forEach(function (el) { observer.observe(el); });
+})();
+</script>
+
+<!-- ============================================================ -->
+<!-- GLOBE RENDERER -->
+<!-- Fibonacci-sphere dot cloud + latitude/longitude wireframe + a -->
+<!-- few pulsing "local presence" pins, rotating slowly. Everything -->
+<!-- is generated once and only rotated/projected per frame, so the -->
+<!-- animation loop stays cheap on mobile. Guards on every browser -->
+<!-- feature it touches so a missing API just skips the globe -->
+<!-- instead of throwing. -->
+<!-- ============================================================ -->
+<script>
+(function () {
+'use strict';
+
+var canvas = document.getElementById('pixlyGlobe');
+if (!canvas || !canvas.getContext) return;
+
+var ctx;
+try { ctx = canvas.getContext('2d'); } catch (e) { ctx = null; }
+if (!ctx) return;
+
+var GOLD = [212, 175, 55]; /* #D4AF37 /
+var GOLD_LIGHT = [241, 216, 136]; / #F1D888 */
+
+var mqReduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+var mqCoarse = window.matchMedia ? window.matchMedia('(max-width: 640px)') : null;
+var reduceMotion = !!(mqReduce && mqReduce.matches);
+
+var dpr = Math.min(window.devicePixelRatio || 1, 2);
+var width = 0, height = 0, radius = 0;
+
+/* ---- geometry, built once ---- */
+function fibonacciSphere(count) {
+var pts = [];
+var offset = 2 / count;
+var increment = Math.PI * (3 - Math.sqrt(5));
+for (var i = 0; i < count; i++) {
+var y = (i * offset - 1) + offset / 2;
+var r = Math.sqrt(Math.max(0, 1 - y * y));
+var phi = i * increment;
+pts.push({ x: Math.cos(phi) * r, y: y, z: Math.sin(phi) * r });
+}
+return pts;
+}
+
+function ringPath(kind, angleDeg, segments) {
+var pts = [];
+var a = angleDeg * Math.PI / 180;
+for (var i = 0; i <= segments; i++) {
+var t = (i / segments) * Math.PI * 2;
+if (kind === 'parallel') {
+var r = Math.cos(a);
+pts.push({ x: Math.cos(t) * r, y: Math.sin(a), z: Math.sin(t) * r });
+} else {
+pts.push({ x: Math.sin(t) * Math.cos(a), y: Math.cos(t), z: Math.sin(t) * Math.sin(a) });
+}
+}
+return pts;
+}
+
+var isCoarse = !!(mqCoarse && mqCoarse.matches);
+var DOT_COUNT = isCoarse ? 170 : 300;
+var SEGMENTS = isCoarse ? 28 : 40;
+
+var dots = fibonacciSphere(DOT_COUNT);
+
+var wireframe = [];
+[-60, -30, 0, 30, 60].forEach(function (a) { wireframe.push(ringPath('parallel', a, SEGMENTS)); });
+[0, 30, 60, 90, 120, 150].forEach(function (a) { wireframe.push(ringPath('meridian', a, SEGMENTS)); });
+
+/* A handful of fixed "local presence" pins that pulse softly. */
+var pins = [
+{ lat: 22, lon: 40 }, { lat: -10, lon: 130 }, { lat: 45, lon: -60 },
+{ lat: 5, lon: -20 }, { lat: -35, lon: 190 }
+].map(function (p) {
+var la = p.lat * Math.PI / 180, lo = p.lon * Math.PI / 180;
+return { x: Math.cos(la) * Math.cos(lo), y: Math.sin(la), z: Math.cos(la) * Math.sin(lo) };
+});
+
+/* ---- rotation state ---- */
+var angleY = 0;
+var baseTilt = -18 * Math.PI / 180;
+var tiltX = baseTilt;
+var targetTiltX = baseTilt;
+
+function rotateX(p, a) {
+var c = Math.cos(a), s = Math.sin(a);
+return { x: p.x, y: p.y * c - p.z * s, z: p.y * s + p.z * c };
+}
+function rotateY(p, a) {
+var c = Math.cos(a), s = Math.sin(a);
+return { x: p.x * c + p.z * s, y: p.y, z: -p.x * s + p.z * c };
+}
+function project(p) {
+return rotateY(rotateX(p, tiltX), angleY);
+}
+function rgba(rgb, a) {
+return 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + Math.max(0, a).toFixed(3) + ')';
+}
+
+/* ---- sizing ---- */
+function resize() {
+var rect = canvas.getBoundingClientRect();
+width = rect.width;
+height = rect.height;
+radius = Math.min(width, height) / 2 * 0.86;
+canvas.width = Math.max(1, Math.round(width * dpr));
+canvas.height = Math.max(1, Math.round(height * dpr));
+ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+draw();
+}
+
+var resizeTimer;
+window.addEventListener('resize', function () {
+clearTimeout(resizeTimer);
+resizeTimer = setTimeout(resize, 150);
+});
+
+/* Subtle desktop-only parallax; harmless if it never fires (touch). */
+window.addEventListener('mousemove', function (e) {
+if (window.innerWidth < 768) return;
+var nx = (e.clientX / window.innerWidth) - 0.5;
+targetTiltX = baseTilt + (nx * -10 * Math.PI / 180);
+});
+
+/* ---- draw ---- */
+function draw() {
+if (!width || !height) return;
+ctx.clearRect(0, 0, width, height);
+var cx = width / 2, cy = height / 2;
+
+wireframe.forEach(function (ring) {
+for (var i = 0; i < ring.length - 1; i++) {
+var a = project(ring[i]);
+var b = project(ring[i + 1]);
+var depth = (a.z + b.z) / 4 + 0.5;
+ctx.beginPath();
+ctx.moveTo(cx + a.x * radius, cy - a.y * radius);
+ctx.lineTo(cx + b.x * radius, cy - b.y * radius);
+ctx.strokeStyle = rgba(GOLD, 0.05 + depth * 0.16);
+ctx.lineWidth = 1;
+ctx.stroke();
+}
+});
+
+var projected = dots.map(project);
+projected.sort(function (p, q) { return p.z - q.z; });
+projected.forEach(function (p) {
+var depth = (p.z + 1) / 2;
+ctx.beginPath();
+ctx.arc(cx + p.x * radius, cy - p.y * radius, 0.6 + depth * 1.6, 0, Math.PI * 2);
+ctx.fillStyle = rgba(GOLD_LIGHT, 0.15 + depth * 0.55);
+ctx.fill();
+});
+
+var t = (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000;
+pins.forEach(function (pin, idx) {
+var p = project(pin);
+if (p.z < -0.15) return;
+var depth = (p.z + 1) / 2;
+var px = cx + p.x * radius, py = cy - p.y * radius;
+var pulse = (Math.sin(t * 1.6 + idx * 1.3) + 1) / 2;
+
+ctx.beginPath();
+ctx.arc(px, py, 5 + pulse * 7, 0, Math.PI * 2);
+ctx.strokeStyle = rgba(GOLD_LIGHT, (0.35 - pulse * 0.3) * depth);
+ctx.lineWidth = 1.2;
+ctx.stroke();
+
+ctx.beginPath();
+ctx.arc(px, py, 2.4, 0, Math.PI * 2);
+ctx.fillStyle = rgba(GOLD_LIGHT, 0.6 + depth * 0.4);
+ctx.fill();
+});
+}
+
+/* ---- loop ---- */
+var rafId = null;
+function tick() {
+angleY += 0.0022;
+tiltX += (targetTiltX - tiltX) * 0.04;
+draw();
+rafId = requestAnimationFrame(tick);
+}
+function start() {
+if (rafId !== null || reduceMotion) return;
+rafId = requestAnimationFrame(tick);
+}
+function stop() {
+if (rafId === null) return;
+cancelAnimationFrame(rafId);
+rafId = null;
+}
+
+document.addEventListener('visibilitychange', function () {
+if (document.hidden) stop(); else start();
+});
+
+resize();
+draw();
+start();
+})();
+</script>
+
+</body>
+</html>
