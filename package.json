@@ -1,0 +1,9 @@
+{
+  "name": "pixly",
+  "version": "1.0.0",
+  "description": "Pixly - Where Local Meets Digital",
+  "private": true,
+  "dependencies": {
+    "@vercel/analytics": "^1.4.1"
+  }
+}
