@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0A0908">
+<title>Pixly | Local &amp; Digital Marketing for Businesses in India</title>
+<meta name="description" content="Pixly helps local businesses get found and chosen: Google Business setup, branding, Meta Ads, WhatsApp automation and monthly growth plans. Chat on WhatsApp.">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pixly">
+<meta property="og:title" content="Pixly | Where Local Meets Digital">
+<meta property="og:description" content="Pixly helps local businesses get found and chosen: Google Business setup, branding, Meta Ads, WhatsApp automation and monthly growth plans. Chat on WhatsApp.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230A0908'/%3E%3Cpath d='M30 82V18h24a16 16 0 0 1 0 32H30' fill='none' stroke='%23D4AF37' stroke-width='9' stroke-linecap='square'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Pixly","description":"Local and digital marketing for local businesses: Google Business setup, branding, Meta Ads and WhatsApp automation.","email":"pixly.here@gmail.com","telephone":"+918780504614","areaServed":"IN","sameAs":["https://instagram.com/pixly_here"]}</script>
+
+<!-- Security: limits referrer leakage and restricts content origins. frame-ancestors and similar only work as real HTTP headers set by the host. -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- 'unsafe-inline' is needed for the inline Tailwind config and scripts below. https://cdnjs.cloudflare.com added to script-src for pinned Three.js r128 UMD build. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+
+<!-- Tailwind CSS (Play CDN: fine for a test, use a compiled build for production) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+// Custom palette (ink / bone / gold / card / line) and fonts used across the page.
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+ink: '#0A0908',
+bone: '#EDE8DD',
+card: '#131110',
+line: '#28221A',
+gold: {
+DEFAULT: '#D4AF37',
+light: '#F1D888',
+dim: '#8C7226',
+},
+},
+fontFamily: {
+display: ['"Cormorant Garamond"', 'ui-serif', 'serif'],
+sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+},
+keyframes: {
+floatIcon: {
+'0%, 100%': { transform: 'translateY(0)' },
+'50%': { transform: 'translateY(-6px)' },
+},
+},
+animation: {
+float: 'floatIcon 3s ease-in-out infinite',
+},
+},
+},
+};
+</script>
+
+<!-- Three.js r128 UMD build (pinned version, deferred so it never blocks first paint) -->
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+<!-- Google Fonts: Cormorant Garamond (display) + Inter (body) -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+html {
+-webkit-text-size-adjust: 100%;
+text-size-adjust: 100%;
+overflow-x: hidden;
+}
+
+body {
+background-color: #0A0908;
+color: #EDE8DD;
+font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+overflow-x: hidden;
+}
+
+a, button {
+-webkit-tap-highlight-color: transparent;
+touch-action: manipulation;
+}
+
+.crisp-nav {
+background-color: rgba(10, 9, 8, 0.92);
+border-bottom: 1px solid #28221A;
+backdrop-filter: blur(10px);
+-webkit-backdrop-filter: blur(10px); /* Better Safari/iOS support */
+}
+
+.pro-card {
+background-color: #131110;
+border: 1px solid #28221A;
+transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (hover: hover) {
+.pro-card:hover {
+transform: translateY(-6px);
+border-color: #D4AF37;
+box-shadow: 0 20px 40px -20px rgba(212, 175, 55, 0.35);
+}
+}
+
+/* 3D interactive tilt cards (services & plans) */
+.tilt-card {
+position: relative;
+--card-rest-y: 0px;
+--mx: 50%;
+--my: 50%;
+transform-style: preserve-3d;
+will-change: transform;
+transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), translate 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s, box-shadow 0.35s;
+}
+
+.tilt-card::after {
+content: '';
+position: absolute;
+inset: 0;
+border-radius: inherit;
+pointer-events: none;
+opacity: 0;
+background: radial-gradient(320px circle at var(--mx) var(--my), rgba(241, 216, 136, 0.14), rgba(212, 175, 55, 0.04) 45%, transparent 72%);
+transition: opacity 0.3s ease;
+}
+
+.tilt-card.is-tilting {
+transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), translate 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.08s linear, border-color 0.25s, box-shadow 0.25s;
+border-color: #D4AF37;
+box-shadow: 0 22px 44px -20px rgba(212, 175, 55, 0.42);
+}
+
+.tilt-card.is-tilting::after {
+opacity: 1;
+}
+
+/* Keep the Most Popular plan elevated on desktop without fighting inline tilt transforms */
+@media (min-width: 1024px) {
+.popular-plan {
+--card-rest-y: -16px;
+transform: translateY(-16px);
+}
+}
+@media (min-width: 1024px) and (hover: hover) {
+.popular-plan:hover:not(.is-tilting) {
+transform: translateY(-22px);
+}
+}
+
+.gold-text {
+background: linear-gradient(120deg, #F1D888 0%, #D4AF37 50%, #8C7226 100%);
+-webkit-background-clip: text;
+background-clip: text;
+color: transparent;
+}
+
+.reveal {
+opacity: 0;
+translate: 0 30px;
+transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), translate 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.4s, box-shadow 0.4s;
+}
+
+.reveal.active {
+opacity: 1;
+translate: 0 0;
+}
+
+/* Pixel motif — scattered dots, echoes the logo's pixel origin */
+.pixel-field {
+position: absolute;
+inset: 0;
+pointer-events: none;
+overflow: hidden;
+}
+
+.pixel-dot {
+position: absolute;
+width: 4px;
+height: 4px;
+background: #D4AF37;
+opacity: 0.35;
+}
+
+/* 3D Logo Animation Styles - Highly Compatible */
+.logo-container {
+perspective: 1000px;
+}
+
+.logo-3d { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+@media (hover: hover) {
+.logo-container:hover .logo-3d { transform: rotateX(8deg) rotateY(16deg); }
+}
+
+/* Allow native vertical page scrolling while enabling horizontal drag on the hero globe */
+#home {
+min-height: 100vh;
+min-height: 100svh;
+touch-action: pan-y;
+}
+
+@keyframes float3d {
+0%, 100% {
+transform: rotateX(0deg) rotateY(0deg) translateY(0);
+}
+25% {
+transform: rotateX(12deg) rotateY(15deg) translateY(-4px);
+}
+75% {
+transform: rotateX(-12deg) rotateY(-15deg) translateY(4px);
+}
+}
+
+/* Plain-CSS fallback for the icon float animation, in case the Tailwind
+config above ever fails to apply for any reason. */
+.animate-float {
+animation: floatIcon 3s ease-in-out infinite;
+}
+@keyframes floatIcon {
+0%, 100% { transform: translateY(0); }
+50% { transform: translateY(-6px); }
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0A0908; }
+::-webkit-scrollbar-thumb { background: #28221A; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+
+/* Globe container sits behind hero copy and never blocks links/buttons.
+Three.js canvas overlays the static 2D fallback once ready. */
+#pixly-globe-wrap {
+position: relative;
+width: 290px;
+height: 290px;
+pointer-events: none;
+transition: opacity 0.6s ease;
+}
+@media (min-width: 640px) {
+#pixly-globe-wrap { width: 400px; height: 400px; }
+}
+@media (min-width: 768px) {
+#pixly-globe-wrap { width: 500px; height: 500px; }
+}
+@media (min-width: 1024px) {
+#pixly-globe-wrap { width: 600px; height: 600px; }
+}
+#pixlyGlobe,
+#pixlyGlobe3D {
+display: block;
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+}
+#pixlyGlobe3D {
+opacity: 0;
+transition: opacity 0.6s ease;
+}
+#pixly-globe-wrap.is-webgl #pixlyGlobe3D {
+opacity: 1;
+}
+#pixly-globe-wrap.is-webgl #pixlyGlobe {
+opacity: 0;
+transition: opacity 0.6s ease;
+}
+#home.globe-interactive {
+cursor: grab;
+}
+#home.globe-dragging {
+cursor: grabbing;
+user-select: none;
+-webkit-user-select: none;
+}
+
+/* Light scroll parallax using compositor-only transforms.
+Native CSS Scroll-Driven Animations where supported; JS fallback below. */
+@keyframes heroParallaxY {
+from { transform: translate3d(0, 0, 0); }
+to { transform: translate3d(0, var(--px-shift, 40px), 0); }
+}
+@keyframes heroGlobeParallax {
+from { transform: translate3d(0, 0, 0) scale(1); }
+to { transform: translate3d(0, var(--px-shift, 48px), 0) scale(0.94); }
+}
+
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+@media (prefers-reduced-motion: no-preference) {
+#home {
+view-timeline: --hero-scroll;
+}
+.parallax-glow {
+--px-shift: 36px;
+animation: heroParallaxY linear both;
+animation-timeline: --hero-scroll;
+animation-range: exit 0% exit 100%;
+}
+.parallax-globe {
+--px-shift: 52px;
+animation: heroGlobeParallax linear both;
+animation-timeline: --hero-scroll;
+animation-range: exit 0% exit 100%;
+}
+.pixel-dot {
+animation: heroParallaxY linear both;
+animation-timeline: --hero-scroll;
+animation-range: exit 0% exit 100%;
+}
+}
+}
+
+/* Respect the OS-level "reduce motion" setting: stop animations, tilt,
+parallax, and (via JS) the globe's WebGL loop. */
+@media (prefers-reduced-motion: reduce) {
+.logo-3d, .animate-float, .animate-ping {
+animation: none !important;
+}
+.tilt-card,
+.tilt-card.is-tilting {
+transform: translateY(var(--card-rest-y, 0px)) !important;
+transition: border-color 0.25s, box-shadow 0.25s !important;
+}
+.tilt-card::after {
+display: none !important;
+}
+.parallax-glow,
+.parallax-globe,
+.pixel-dot {
+animation: none !important;
+transform: none !important;
+}
+.reveal { transition: none; }
+html { scroll-behavior: auto !important; }
+}
+a:focus-visible, button:focus-visible { outline: 2px solid #D4AF37; outline-offset: 3px; border-radius: 6px; }
+</style>
+</head>
+
+<body class="antialiased overflow-x-hidden">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-gold focus:text-ink focus:px-4 focus:py-2 focus:rounded-lg font-semibold">Skip to content</a>
+
+<!-- ============================================================ -->
+<!-- NAVBAR -->
+<!-- ============================================================ -->
+<header class="fixed top-0 w-full z-50 crisp-nav transition-all duration-300">
+<div class="max-w-7xl mx-auto px-6 lg:px-8 h-20 flex items-center justify-between">
+
+<!-- Animated 3D Logo Image with Mobile Fallback -->
+<div class="flex items-center gap-3 logo-container">
+<div class="w-12 h-12 md:w-14 md:h-14 relative logo-3d rounded-xl overflow-hidden border border-gold/30 shadow-lg shadow-gold/20">
+<!-- Inline SVG monogram: no image file needed -->
+<svg role="img" aria-label="Pixly logo" class="absolute inset-0 w-full h-full p-2 bg-ink" viewBox="0 0 100 100" fill="none">
+<path d="M20 15 L20 85 M20 50 L48 50" stroke="#D4AF37" stroke-width="7" stroke-linecap="square"/>
+<path d="M48 15 L48 85 M48 20 Q80 20 80 45 Q80 65 48 65" stroke="#D4AF37" stroke-width="7" stroke-linecap="square" fill="none"/>
+</svg>
+</div>
+<span class="text-2xl font-display font-semibold text-bone tracking-wide">Pixly</span>
+</div>
+
+<nav aria-label="Main" class="hidden md:flex items-center space-x-10 text-sm font-medium text-bone/75">
+<a href="#home" class="hover:text-gold transition-colors">Home</a>
+<a href="#services" class="hover:text-gold transition-colors">Services</a>
+<a href="#pricing" class="hover:text-gold transition-colors">Plans</a>
+<a href="#process" class="hover:text-gold transition-colors">How It Works</a>
+</nav>
+
+<a
+href="https://wa.me/918780362679?text=Hi%20Pixly%2C%20I%27d%20like%20to%20discuss%20my%20business."
+target="_blank" rel="noopener noreferrer"
+class="hidden md:flex items-center space-x-2 bg-transparent hover:bg-gold/10 border border-gold/40 text-gold px-6 py-2.5 rounded-full font-semibold text-sm transition-all">
+<i class="fa-brands fa-whatsapp text-lg"></i>
+<span>Connect</span>
+</a>
+
+<button id="menuBtn" type="button" class="md:hidden w-11 h-11 flex items-center justify-center rounded-xl border border-gold/40 text-gold" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+<i class="fa-solid fa-bars" id="menuIcon"></i>
+</button>
+
+</div>
+
+<div id="mobileMenu" class="hidden md:hidden border-t border-line bg-ink/95 px-6 py-5">
+<nav aria-label="Mobile" class="flex flex-col gap-1 text-base font-medium text-bone/80">
+<a href="#home" class="py-3 hover:text-gold">Home</a>
+<a href="#services" class="py-3 hover:text-gold">Services</a>
+<a href="#pricing" class="py-3 hover:text-gold">Plans</a>
+<a href="#process" class="py-3 hover:text-gold">How It Works</a>
+<a href="https://wa.me/918780362679?text=Hi%20Pixly%2C%20I%27d%20like%20to%20get%20started." target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center justify-center gap-2 bg-gold text-ink font-semibold py-3 rounded-full"><i class="fa-brands fa-whatsapp text-lg"></i>Connect on WhatsApp</a>
+</nav>
+</div>
+</header>
+
+<main id="main">
+
+<!-- ============================================================ -->
+<!-- HERO -->
+<!-- ============================================================ -->
+<section id="home" class="relative pt-40 pb-24 md:pt-56 md:pb-36 flex flex-col items-center justify-center scroll-mt-24 text-center px-4 overflow-hidden">
+
+<!-- Ambient gold glow -->
+<div class="absolute inset-0 z-0 parallax-glow" aria-hidden="true">
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_25%,rgba(212,175,55,0.14),transparent_55%)]"></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 3D GOLD & BLACK GLOBE — hero backdrop.                       -->
+<!-- Renders a lightweight Three.js (r128 UMD) WebGL scene with   -->
+<!-- slow auto-rotation and pointer/touch drag inertia. Keeps     -->
+<!-- the static Canvas 2D globe underneath as an instant paint    -->
+<!-- and fallback when WebGL/Three.js fails or reduced motion is  -->
+<!-- enabled. Decorative only: aria-hidden.                       -->
+<!-- ============================================================ -->
+<div class="absolute inset-0 z-0 flex items-center justify-center parallax-globe" aria-hidden="true">
+<div id="pixly-globe-wrap" class="w-[290px] h-[290px] sm:w-[400px] sm:h-[400px] md:w-[500px] md:h-[500px] lg:w-[600px] lg:h-[600px] opacity-55 sm:opacity-60 md:opacity-65">
+<canvas id="pixlyGlobe"></canvas>
+<canvas id="pixlyGlobe3D"></canvas>
+</div>
+</div>
+
+<!-- Pixel field signature -->
+<div class="pixel-field" aria-hidden="true">
+<div class="pixel-dot" style="top:18%; left:12%; --px-shift:28px;"></div>
+<div class="pixel-dot" style="top:28%; left:82%; --px-shift:52px;"></div>
+<div class="pixel-dot" style="top:60%; left:8%; --px-shift:40px;"></div>
+<div class="pixel-dot" style="top:70%; left:88%; --px-shift:64px;"></div>
+<div class="pixel-dot" style="top:40%; left:92%; --px-shift:34px;"></div>
+<div class="pixel-dot" style="top:15%; left:50%; --px-shift:22px;"></div>
+</div>
+
+<div class="relative z-10 reveal">
+
+<span class="inline-flex items-center space-x-2 border border-gold/40 bg-gold/10 text-gold px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-[0.2em] mb-8">
+<i class="fa-solid fa-star"></i>
+<span>Local & Digital Marketing</span>
+</span>
+
+<h1 class="text-5xl md:text-7xl font-display font-semibold text-bone tracking-tight max-w-4xl mx-auto leading-[1.1]">
+Where Local Meets
+<span class="gold-text">Digital Precision</span>
+</h1>
+
+<p class="mt-8 text-lg md:text-xl text-bone/75 max-w-2xl mx-auto font-light leading-relaxed">
+Pixly builds high-converting digital presence and steady local growth for businesses that want to be found, trusted, and chosen.
+</p>
+
+<div class="mt-12 flex flex-col sm:flex-row items-center justify-center gap-5">
+<a
+href="https://wa.me/918780362679?text=Hi%20Pixly%2C%20I%27d%20like%20to%20get%20started."
+target="_blank" rel="noopener noreferrer"
+class="group w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 font-semibold text-ink transition-all duration-200 bg-gold rounded-full hover:bg-gold-light shadow-lg shadow-gold/20">
+Get Started
+<i class="fa-solid fa-arrow-right ml-3 transform group-hover:translate-x-1 transition-transform"></i>
+</a>
+
+<a
+href="mailto:pixly.here@gmail.com?subject=Interested%20in%20Pixly%20Services&body=Hi%20Pixly%2C%0A%0AI%27m%20interested%20in%20your%20services%20and%20would%20like%20to%20know%20more%20about%20pricing%20and%20details.%0A%0AThank%20you."
+class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 font-semibold text-bone transition-all duration-200 bg-card border border-line rounded-full hover:border-gold/50">
+<i class="fa-regular fa-envelope mr-3"></i>
+Email Us
+</a>
+</div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ONE-TIME SERVICES -->
+<!-- ============================================================ -->
+<section id="services" class="py-24 relative border-t border-line bg-card/40 scroll-mt-24">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+<div class="text-center max-w-3xl mx-auto mb-20 reveal">
+<span class="text-gold text-xs font-semibold uppercase tracking-[0.25em]">Setup & Projects</span>
+<h2 class="mt-4 text-4xl font-display font-semibold text-bone">One-Time Services</h2>
+<p class="mt-4 text-bone/70 text-lg font-light">Foundational digital groundwork, built once and built right.</p>
+</div>
+
+<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+<div class="pro-card tilt-card p-8 rounded-2xl reveal">
+<div class="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center mb-6 border border-gold/30 text-gold text-xl animate-float">
+<i class="fa-brands fa-google"></i>
+</div>
+<h3 class="font-semibold text-xl text-bone mb-2">Google Business Setup</h3>
+<p class="text-sm text-bone/70 mb-6 font-light leading-relaxed">Profile setup/claim, optimized photos, menu mapping, and targeted keyword optimization.</p>
+<a href="https://wa.me/918780362679?text=Hi%20Pixly%2C%20I%27m%20interested%20in%20your%20Google%20Business%20Setup%20service." target="_blank" rel="noopener noreferrer"
+class="mt-6 w-full inline-flex items-center justify-center gap-2 bg-gold/5 hover:bg-gold border border-gold/30 text-gold hover:text-ink px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300">
+<i class="fa-brands fa-whatsapp text-lg"></i><span>Enquire Now</span>
+</a>
+</div>
+
+<div class="pro-card tilt-card p-8 rounded-2xl reveal">
+<div class="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center mb-6 border border-gold/30 text-gold text-xl animate-float" style="animation-delay:0.4s;">
+<i class="fa-solid fa-pen-nib"></i>
+</div>
+<h3 class="font-semibold text-xl text-bone mb-2">Brand Identity Starter</h3>
+<p class="text-sm text-bone/70 mb-6 font-light leading-relaxed">2 premium logo concepts, high-res vector files, and tailored social media avatars.</p>
+<a href="https://wa.me/918780362679?text=Hi%20Pixly%2C%20I%27m%20interested%20in%20your%20Brand%20Identity%20Starter%20service." target="_blank" rel="noopener noreferrer"
+class="mt-6 w-full inline-flex items-center justify-center gap-2 bg-gold/5 hover:bg-gold border border-gold/30 text-gold hover:text-ink px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300">
+<i class="fa-brands fa-whatsapp text-lg"></i><span>Enquire Now</span>
+</a>
+</div>
+
+<div class="pro-card tilt-card p-8 rounded-2xl reveal">
+<div class="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center mb-6 border border-gold/30 text-gold text-xl animate-float" style="animation-delay:0.8s;">
+<i class="fa-solid fa-layer-group"></i>
+</div>
+<h3 class="font-semibold text-xl text-bone mb-2">Marketing Collateral</h3>
+<p class="text-sm text-bone/70 mb-6 font-light leading-relaxed">Professional business cards, letterheads, and modern flyer/menu design.</p>
+<a href="https://wa.me/918780362679?text=Hi%20Pixly%2C%20I%27m%20interested%20in%20your%20Marketing%20Collateral%20service." target="_blank" rel="noopener noreferrer"
+class="mt-6 w-full inline-flex items-center justify-center gap-2 bg-gold/5 hover:bg-gold border border-gold/30 text-gold hover:text-ink px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300">
+<i class="fa-brands fa-whatsapp text-lg"></i><span>Enquire Now</span>
+</a>
+</div>
+
+<div class="pro-card tilt-card p-8 rounded-2xl reveal">
+<div class="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center mb-6 border border-gold/30 text-gold text-xl animate-float" style="animation-delay:0.2s;">
+<i class="fa-solid fa-laptop-code"></i>
+</div>
+<h3 class="font-semibold text-xl text-bone mb-2">Single-Page Website</h3>
+<p class="text-sm text-bone/70 mb-6 font-light leading-relaxed">High-converting mobile landing page, WhatsApp click-to-chat, and map integration.</p>
+<a href="https://wa.me/918780362679?text=Hi%20Pixly%2C%20I%27m%20interested%20in%20your%20Single-Page%20Website%20service." target="_blank" rel="noopener noreferrer"
+class="mt-6 w-full inline-flex items-center justify-center gap-2 bg-gold/5 hover:bg-gold border border-gold/30 text-gold hover:text-ink px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300">
+<i class="fa-brands fa-whatsapp text-lg"></i><span>Enquire Now</span>
+</a>
+</div>
+
+<div class="pro-card tilt-card p-8 rounded-2xl reveal">
+<div class="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center mb-6 border border-gold/30 text-gold text-xl animate-float" style="animation-delay:0.6s;">
+<i class="fa-brands fa-meta"></i>
+</div>
+<h3 class="font-semibold text-xl text-bone mb-2">Meta Ads Kickstart</h3>
+<p class="text-sm text-bone/70 mb-6 font-light leading-relaxed">Ad account setup, tracking pixel installation, local targeting, and 2 initial creatives.</p>
+<a href="https://wa.me/918780362679?text=Hi%20Pixly%2C%20I%27m%20interested%20in%20your%20Meta%20Ads%20Kickstart%20service." target="_blank" rel="noopener noreferrer"
+class="mt-6 w-full inline-flex items-center justify-center gap-2 bg-gold/5 hover:bg-gold border border-gold/30 text-gold hover:text-ink px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300">
+<i class="fa-brands fa-whatsapp text-lg"></i><span>Enquire Now</span>
+</a>
+</div>
+
+<div class="pro-card tilt-card p-8 rounded-2xl reveal">
+<div class="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center mb-6 border border-gold/30 text-gold text-xl animate-float" style="animation-delay:1s;">
+<i class="fa-brands fa-whatsapp"></i>
+</div>
+<h3 class="font-semibold text-xl text-bone mb-2">WhatsApp Automation</h3>
+<p class="text-sm text-bone/70 mb-6 font-light leading-relaxed">Business profile setup, digital product catalog, and automated welcome/away messages.</p>
+<a href="https://wa.me/918780362679?text=Hi%20Pixly%2C%20I%27m%20interested%20in%20your%20WhatsApp%20Automation%20service." target="_blank" rel="noopener noreferrer"
+class="mt-6 w-full inline-flex items-center justify-center gap-2 bg-gold/5 hover:bg-gold border border-gold/30 text-gold hover:text-ink px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-300">
+<i class="fa-brands fa-whatsapp text-lg"></i><span>Enquire Now</span>
+</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PRICING / RETAINERS -->
+<!-- ============================================================ -->
+<section id="pricing" class="py-24 relative bg-ink scroll-mt-24">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+<div class="text-center max-w-3xl mx-auto mb-20 reveal">
+<span class="text-gold text-xs font-semibold uppercase tracking-[0.25em]">Retainers</span>
+<h2 class="mt-4 text-4xl font-display font-semibold text-bone">Monthly Growth Plans</h2>
+<p class="mt-4 text-bone/70 text-lg font-light">Sustained digital presence through active, ongoing management.</p>
+</div>
+
+<div class="grid lg:grid-cols-3 gap-8 items-center">
+
+<!-- Basic -->
+<div class="pro-card tilt-card p-10 rounded-3xl reveal">
+<h3 class="text-lg font-semibold text-bone/75 uppercase tracking-wide">Basic Local Reach</h3>
+<ul class="mt-8 space-y-4 text-sm font-light text-bone/70">
+<li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold mt-1"></i><span>Google Business Profile Optimization</span></li>
+<li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold mt-1"></i><span>8 Branded Static Creatives</span></li>
+<li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold mt-1"></i><span>1 Monthly WhatsApp Broadcast Template</span></li>
+</ul>
+<a href="https://wa.me/918780362679?text=Hi%20Pixly%2C%20I%27m%20interested%20in%20the%20Basic%20Local%20Reach%20plan." target="_blank" rel="noopener noreferrer"
+class="mt-10 block w-full text-center bg-transparent hover:bg-gold/10 text-bone font-semibold py-4 rounded-xl transition-all border border-line">
+Select Plan
+</a>
+</div>
+
+<!-- Pro / Most Popular -->
+<div class="pro-card tilt-card popular-plan p-10 rounded-3xl border-gold/50 relative reveal z-10 bg-card shadow-2xl shadow-gold/10">
+<div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-gold-dim via-gold to-gold-dim rounded-t-3xl"></div>
+<span class="absolute top-6 right-8 bg-gold text-ink text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider">Most Popular</span>
+<h3 class="text-lg font-semibold text-bone uppercase tracking-wide">Local Growth & Meta Ads</h3>
+<ul class="mt-8 space-y-4 text-sm font-light text-bone/80">
+<li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold mt-1"></i><span>GBP Active Weekly Rank Tracking</span></li>
+<li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold mt-1"></i><span>10 Static Creatives + 4 Reels/Shorts</span></li>
+<li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold mt-1"></i><span>Meta Ads Management (Lead Gen)</span></li>
+<li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold mt-1"></i><span>Copy in Gujarati, Hindi &amp; English</span></li>
+</ul>
+<a href="https://wa.me/918780362679?text=Hi%20Pixly%2C%20I%27m%20interested%20in%20the%20Local%20Growth%20%26%20Meta%20Ads%20plan." target="_blank" rel="noopener noreferrer"
+class="mt-10 block w-full text-center bg-gold hover:bg-gold-light text-ink font-bold py-4 rounded-xl transition-all">
+Initiate Growth
+</a>
+</div>
+
+<!-- Elite -->
+<div class="pro-card tilt-card p-10 rounded-3xl reveal">
+<h3 class="text-lg font-semibold text-bone/75 uppercase tracking-wide">Full Digital Takeover</h3>
+<ul class="mt-8 space-y-4 text-sm font-light text-bone/70">
+<li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold mt-1"></i><span>Everything in Local Growth</span></li>
+<li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold mt-1"></i><span>12 Creatives + 8 High-Impact Reels</span></li>
+<li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold mt-1"></i><span>Full WhatsApp Automation & Broadcasts</span></li>
+<li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold mt-1"></i><span>Influencer & Local Creator Coordination</span></li>
+</ul>
+<a href="https://wa.me/918780362679?text=Hi%20Pixly%2C%20I%27m%20interested%20in%20the%20Full%20Digital%20Takeover%20plan." target="_blank" rel="noopener noreferrer"
+class="mt-10 block w-full text-center bg-transparent hover:bg-gold/10 text-bone font-semibold py-4 rounded-xl transition-all border border-line">
+Select Plan
+</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="process" class="py-24 relative border-t border-line bg-card/40 scroll-mt-24">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-3xl mx-auto mb-14 reveal">
+<h2 class="text-4xl font-display font-semibold text-bone">How It Works</h2>
+<p class="mt-4 text-bone/70 text-lg font-light">Three steps from first message to launch.</p>
+</div>
+<ol class="grid md:grid-cols-3 gap-6">
+<li class="pro-card p-8 rounded-2xl reveal"><span class="inline-block font-display text-4xl font-semibold gold-text">01</span><h3 class="mt-3 font-semibold text-xl text-bone">Message us</h3><p class="mt-2 text-sm text-bone/70 leading-relaxed">Tell us about your business and what you want to improve.</p></li>
+<li class="pro-card p-8 rounded-2xl reveal"><span class="inline-block font-display text-4xl font-semibold gold-text">02</span><h3 class="mt-3 font-semibold text-xl text-bone">Get a clear plan</h3><p class="mt-2 text-sm text-bone/70 leading-relaxed">We suggest the services that fit your goals and budget.</p></li>
+<li class="pro-card p-8 rounded-2xl reveal"><span class="inline-block font-display text-4xl font-semibold gold-text">03</span><h3 class="mt-3 font-semibold text-xl text-bone">We build and launch</h3><p class="mt-2 text-sm text-bone/70 leading-relaxed">Pick a one-time service or a monthly plan and we get to work.</p></li>
+</ol>
+<div class="mt-12 text-center reveal">
+<a href="https://wa.me/918780362679?text=Hi%20Pixly%2C%20I%27d%20like%20to%20get%20started." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-8 py-4 font-semibold text-ink bg-gold hover:bg-gold-light rounded-full transition-all shadow-lg shadow-gold/20"><i class="fa-brands fa-whatsapp text-lg"></i>Start on WhatsApp</a>
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- ============================================================ -->
+<!-- FLOATING CONTACT STACK (left side, vertical) -->
+<!-- One WhatsApp icon only, plus Email and Instagram beneath it. -->
+<!-- padding-bottom uses env(safe-area-inset-bottom) so it clears -->
+<!-- the home-indicator/gesture bar on iOS and Android. -->
+<!-- ============================================================ -->
+<div class="fixed left-3 sm:left-5 md:left-8 bottom-5 sm:bottom-8 z-50 flex flex-col items-center gap-3 sm:gap-4" style="padding-bottom: env(safe-area-inset-bottom);">
+
+<a href="https://wa.me/918780362679?text=Hi%20Pixly%2C%20I%27m%20interested%20in%20your%20services.%20Please%20share%20the%20available%20services%20and%20pricing."
+target="_blank" rel="noopener noreferrer" aria-label="Chat with Pixly on WhatsApp"
+class="group relative flex items-center justify-center">
+<span class="absolute inset-0 rounded-full bg-gold/50 animate-ping opacity-40"></span>
+<div class="relative bg-gold hover:bg-gold-light text-ink w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center text-xl sm:text-2xl shadow-lg shadow-gold/30 transition-transform group-hover:scale-110">
+<i class="fa-brands fa-whatsapp"></i>
+</div>
+</a>
+
+<a href="tel:+918780504614" aria-label="Call Pixly"
+class="group flex items-center justify-center bg-card hover:bg-gold border border-gold/40 text-gold hover:text-ink w-11 h-11 sm:w-12 sm:h-12 rounded-full text-base sm:text-lg shadow-lg shadow-black/30 transition-all group-hover:scale-110">
+<i class="fa-solid fa-phone"></i>
+</a>
+
+<a href="mailto:pixly.here@gmail.com?subject=Interested%20in%20Pixly%20Services&body=Hi%20Pixly%2C%0A%0AI%27m%20interested%20in%20your%20services%20and%20would%20like%20to%20know%20more%20about%20pricing%20and%20details.%0A%0AThank%20you."
+aria-label="Email Pixly"
+class="group flex items-center justify-center bg-card hover:bg-gold border border-gold/40 text-gold hover:text-ink w-11 h-11 sm:w-12 sm:h-12 rounded-full text-base sm:text-lg shadow-lg shadow-black/30 transition-all group-hover:scale-110">
+<i class="fa-regular fa-envelope"></i>
+</a>
+
+<a href="https://instagram.com/pixly_here" target="_blank" rel="noopener noreferrer" aria-label="Pixly on Instagram"
+class="group flex items-center justify-center bg-card hover:bg-gold border border-gold/40 text-gold hover:text-ink w-11 h-11 sm:w-12 sm:h-12 rounded-full text-base sm:text-lg shadow-lg shadow-black/30 transition-all group-hover:scale-110">
+<i class="fa-brands fa-instagram"></i>
+</a>
+
+</div>
+
+<!-- ============================================================ -->
+<!-- FOOTER -->
+<!-- ============================================================ -->
+<footer class="border-t border-line bg-ink py-12 relative z-10">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center md:items-start justify-between gap-8">
+
+<!-- Animated 3D Logo Image in Footer with Fallback -->
+<div class="flex items-center gap-3 logo-container">
+<div class="w-10 h-10 md:w-12 md:h-12 relative logo-3d rounded-xl overflow-hidden border border-gold/30">
+<svg role="img" aria-label="Pixly logo" class="absolute inset-0 w-full h-full p-1.5 bg-ink" viewBox="0 0 100 100" fill="none">
+<path d="M20 15 L20 85 M20 50 L48 50" stroke="#D4AF37" stroke-width="7" stroke-linecap="square"/>
+<path d="M48 15 L48 85 M48 20 Q80 20 80 45 Q80 65 48 65" stroke="#D4AF37" stroke-width="7" stroke-linecap="square" fill="none"/>
+</svg>
+</div>
+<span class="text-xl font-display font-semibold text-bone">Pixly</span>
+</div>
+
+<!-- Vertical Contact Links -->
+<div class="flex flex-col items-center md:items-start gap-4 text-sm font-medium mt-6 md:mt-0">
+<a href="mailto:pixly.here@gmail.com?subject=Interested%20in%20Pixly%20Services&body=Hi%20Pixly%2C%0A%0AI%27m%20interested%20in%20your%20services%20and%20would%20like%20to%20know%20more%20about%20pricing%20and%20details.%0A%0AThank%20you."
+class="text-bone/70 hover:text-gold transition-colors flex items-center gap-2">
+<i class="fa-regular fa-envelope w-4 text-center"></i>
+pixly.here@gmail.com
+</a>
+
+<a href="tel:+918780504614" class="text-bone/70 hover:text-gold transition-colors flex items-center gap-2">
+<i class="fa-solid fa-phone w-4 text-center"></i>
++91 8780504614
+</a>
+
+<a href="https://instagram.com/pixly_here" target="_blank" rel="noopener noreferrer" class="text-bone/70 hover:text-gold transition-colors flex items-center gap-2">
+<i class="fa-brands fa-instagram w-4 text-center"></i>
+@pixly_here
+</a>
+</div>
+
+</div>
+<p class="mt-10 text-center text-xs text-bone/50">&copy; 2026 Pixly. All rights reserved.</p>
+</footer>
+
+<!-- Fallback for the rare case JS is disabled: content stays visible -->
+<noscript><style>.reveal { opacity: 1 !important; translate: none !important; }</style></noscript>
+
+<!-- ============================================================ -->
+<!-- SCROLL REVEAL LOGIC -->
+<!-- Adds .active to .reveal elements as they scroll into view. -->
+<!-- ============================================================ -->
+<script>
+(function () {
+var items = document.querySelectorAll('.reveal');
+if (!items.length) return;
+
+if (!('IntersectionObserver' in window)) {
+items.forEach(function (el) { el.classList.add('active'); });
+return;
+}
+
+var observer = new IntersectionObserver(function (entries) {
+entries.forEach(function (entry) {
+if (entry.isIntersecting) {
+entry.target.classList.add('active');
+observer.unobserve(entry.target);
+}
+});
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+items.forEach(function (el) { observer.observe(el); });
+})();
+</script>
+
+<!-- ============================================================ -->
+<!-- HERO GLOBE: STATIC 2D FALLBACK + THREE.JS (r128) 3D UPGRADE  -->
+<!-- 1. Draws the lightweight static 2D globe immediately so the  -->
+<!--    hero never flashes blank and reduced-motion / no-WebGL /  -->
+<!--    offline users keep the exact original look.               -->
+<!-- 2. Upgrades seamlessly to a gold-and-black Three.js WebGL    -->
+<!--    scene (pixelRatio capped at 2, offscreen & hidden-tab     -->
+<!--    pause, touch/mouse drag with inertia, context-loss guard) -->
+<!--    once the deferred Three.js UMD script finishes loading.   -->
+<!-- ============================================================ -->
+<script>
+(function () {
+'use strict';
+
+var wrap = document.getElementById('pixly-globe-wrap');
+var hero = document.getElementById('home');
+var fallbackCanvas = document.getElementById('pixlyGlobe');
+var webglCanvas = document.getElementById('pixlyGlobe3D');
+if (!wrap || !hero || !fallbackCanvas) return;
+
+var mqReduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+var mqSmall = window.matchMedia ? window.matchMedia('(max-width: 640px)') : null;
+var reduceMotion = !!(mqReduce && mqReduce.matches);
+var dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+/* ---- 1. Static Canvas 2D fallback (exact visual signature) ---- */
+var ctx = null;
+try { ctx = fallbackCanvas.getContext ? fallbackCanvas.getContext('2d') : null; } catch (e) { ctx = null; }
+
+var fbDots = [];
+var fbWire = [];
+var fbPins = [];
+var fbW = 0, fbH = 0, fbR = 0;
+
+if (ctx) {
+var GOLD = [212, 175, 55];
+var GOLD_LIGHT = [241, 216, 136];
+var isSmall = !!(mqSmall && mqSmall.matches);
+var DOT_COUNT = isSmall ? 170 : 300;
+var SEGMENTS = isSmall ? 28 : 40;
+
+(function buildFallbackGeom() {
+var offset = 2 / DOT_COUNT;
+var inc = Math.PI * (3 - Math.sqrt(5));
+for (var i = 0; i < DOT_COUNT; i++) {
+var y = (i * offset - 1) + offset / 2;
+var r = Math.sqrt(Math.max(0, 1 - y * y));
+var phi = i * inc;
+fbDots.push({ x: Math.cos(phi) * r, y: y, z: Math.sin(phi) * r });
+}
+function ringPath(kind, angleDeg) {
+var pts = [];
+var a = angleDeg * Math.PI / 180;
+for (var k = 0; k <= SEGMENTS; k++) {
+var t = (k / SEGMENTS) * Math.PI * 2;
+if (kind === 'parallel') {
+var rr = Math.cos(a);
+pts.push({ x: Math.cos(t) * rr, y: Math.sin(a), z: Math.sin(t) * rr });
+} else {
+pts.push({ x: Math.sin(t) * Math.cos(a), y: Math.cos(t), z: Math.sin(t) * Math.sin(a) });
+}
+}
+return pts;
+}
+[-60, -30, 0, 30, 60].forEach(function (a) { fbWire.push(ringPath('parallel', a)); });
+[0, 30, 60, 90, 120, 150].forEach(function (a) { fbWire.push(ringPath('meridian', a)); });
+fbPins = [
+{ lat: 22, lon: 78 }, { lat: -10, lon: 130 }, { lat: 45, lon: -60 },
+{ lat: 5, lon: -20 }, { lat: -35, lon: 190 }
+].map(function (p) {
+var la = p.lat * Math.PI / 180, lo = p.lon * Math.PI / 180;
+return { x: Math.cos(la) * Math.cos(lo), y: Math.sin(la), z: Math.cos(la) * Math.sin(lo) };
+});
+})();
+}
+
+function drawStaticFallback() {
+if (!ctx) return;
+var rect = fallbackCanvas.getBoundingClientRect();
+fbW = rect.width;
+fbH = rect.height;
+if (!fbW || !fbH) return;
+dpr = Math.min(window.devicePixelRatio || 1, 2);
+fbR = Math.min(fbW, fbH) / 2 * 0.86;
+fallbackCanvas.width = Math.max(1, Math.round(fbW * dpr));
+fallbackCanvas.height = Math.max(1, Math.round(fbH * dpr));
+ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+ctx.clearRect(0, 0, fbW, fbH);
+
+var cx = fbW / 2, cy = fbH / 2;
+var tiltX = -18 * Math.PI / 180;
+var angleY = -0.35;
+var cxT = Math.cos(tiltX), sxT = Math.sin(tiltX);
+var cyA = Math.cos(angleY), syA = Math.sin(angleY);
+
+function proj(p) {
+var y1 = p.y * cxT - p.z * sxT;
+var z1 = p.y * sxT + p.z * cxT;
+return { x: p.x * cyA + z1 * syA, y: y1, z: -p.x * syA + z1 * cyA };
+}
+function rgba(rgb, a) {
+return 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + Math.max(0, a).toFixed(3) + ')';
+}
+
+fbWire.forEach(function (ring) {
+for (var i = 0; i < ring.length - 1; i++) {
+var a = proj(ring[i]), b = proj(ring[i + 1]);
+var depth = (a.z + b.z) / 4 + 0.5;
+ctx.beginPath();
+ctx.moveTo(cx + a.x * fbR, cy - a.y * fbR);
+ctx.lineTo(cx + b.x * fbR, cy - b.y * fbR);
+ctx.strokeStyle = rgba([212, 175, 55], 0.06 + depth * 0.18);
+ctx.lineWidth = 1;
+ctx.stroke();
+}
+});
+
+var projected = fbDots.map(proj).sort(function (p, q) { return p.z - q.z; });
+projected.forEach(function (p) {
+var depth = (p.z + 1) / 2;
+ctx.beginPath();
+ctx.arc(cx + p.x * fbR, cy - p.y * fbR, 0.7 + depth * 1.6, 0, Math.PI * 2);
+ctx.fillStyle = rgba([241, 216, 136], 0.18 + depth * 0.55);
+ctx.fill();
+});
+
+fbPins.forEach(function (pin) {
+var p = proj(pin);
+if (p.z < -0.15) return;
+var depth = (p.z + 1) / 2;
+var px = cx + p.x * fbR, py = cy - p.y * fbR;
+ctx.beginPath();
+ctx.arc(px, py, 7, 0, Math.PI * 2);
+ctx.strokeStyle = rgba([241, 216, 136], 0.28 * depth);
+ctx.lineWidth = 1.2;
+ctx.stroke();
+ctx.beginPath();
+ctx.arc(px, py, 2.5, 0, Math.PI * 2);
+ctx.fillStyle = rgba([241, 216, 136], 0.65 + depth * 0.35);
+ctx.fill();
+});
+}
+
+/* Paint the static fallback immediately */
+drawStaticFallback();
+
+/* ---- 2. Three.js WebGL interactive scene ---- */
+var glState = {
+active: false,
+renderer: null,
+rafId: null,
+inView: true,
+contextLost: false,
+resize: null,
+dispose: null
+};
+
+function canUseWebGL() {
+if (!webglCanvas || !window.THREE) return false;
+try {
+var probe = document.createElement('canvas');
+var gl = probe.getContext('webgl2', { alpha: true }) || probe.getContext('webgl', { alpha: true }) || probe.getContext('experimental-webgl', { alpha: true });
+if (!gl) return false;
+var lose = gl.getExtension && gl.getExtension('WEBGL_lose_context');
+if (lose) lose.loseContext();
+return true;
+} catch (e) {
+return false;
+}
+}
+
+function makeDotTexture(THREE) {
+var c = document.createElement('canvas');
+c.width = 32;
+c.height = 32;
+var g = c.getContext('2d');
+var grad = g.createRadialGradient(16, 16, 1, 16, 16, 15);
+grad.addColorStop(0, 'rgba(255, 244, 200, 1)');
+grad.addColorStop(0.35, 'rgba(241, 216, 136, 0.9)');
+grad.addColorStop(0.7, 'rgba(212, 175, 55, 0.28)');
+grad.addColorStop(1, 'rgba(212, 175, 55, 0)');
+g.fillStyle = grad;
+g.fillRect(0, 0, 32, 32);
+return new THREE.CanvasTexture(c);
+}
+
+function initThree() {
+if (glState.active || reduceMotion || !canUseWebGL()) return;
+var THREE = window.THREE;
+var renderer;
+try {
+renderer = new THREE.WebGLRenderer({
+canvas: webglCanvas,
+alpha: true,
+antialias: true,
+powerPreference: 'default'
+});
+} catch (e) {
+return;
+}
+
+renderer.setClearColor(0x000000, 0);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+var scene = new THREE.Scene();
+var camera = new THREE.PerspectiveCamera(40, 1, 0.1, 20);
+camera.position.z = 4.25;
+
+/* Warm gold & dark obsidian lighting */
+scene.add(new THREE.HemisphereLight(0xF1D888, 0x0A0908, 0.6));
+var keyLight = new THREE.DirectionalLight(0xF1D888, 1.35);
+keyLight.position.set(3, 2.2, 3.5);
+scene.add(keyLight);
+var rimLight = new THREE.DirectionalLight(0x8C7226, 0.9);
+rimLight.position.set(-3.2, -1.5, -2.5);
+scene.add(rimLight);
+
+var globeGroup = new THREE.Group();
+globeGroup.rotation.x = 0.28;
+globeGroup.rotation.y = -0.35;
+scene.add(globeGroup);
+
+var isSmall = !!(mqSmall && mqSmall.matches);
+var coreSegs = isSmall ? 24 : 32;
+var wireSegs = isSmall ? 32 : 48;
+var dotCount = isSmall ? 220 : 420;
+var R = 1.0;
+
+/* Dark obsidian inner core so front gold layers pop clearly */
+var coreGeo = new THREE.SphereGeometry(R * 0.975, coreSegs, Math.round(coreSegs * 0.75));
+var coreMat = new THREE.MeshStandardMaterial({
+color: 0x0D0B09,
+emissive: 0x1A1408,
+emissiveIntensity: 0.45,
+metalness: 0.4,
+roughness: 0.68,
+transparent: true,
+opacity: 0.88
+});
+var coreMesh = new THREE.Mesh(coreGeo, coreMat);
+globeGroup.add(coreMesh);
+
+/* Single-draw-call merged gold wireframe (parallels + meridians) */
+var lineVerts = [];
+function addRing(kind, deg) {
+var a = deg * Math.PI / 180;
+for (var i = 0; i < wireSegs; i++) {
+var t0 = (i / wireSegs) * Math.PI * 2;
+var t1 = ((i + 1) / wireSegs) * Math.PI * 2;
+if (kind === 'parallel') {
+var rr = Math.cos(a) * R;
+var yy = Math.sin(a) * R;
+lineVerts.push(Math.cos(t0) * rr, yy, Math.sin(t0) * rr);
+lineVerts.push(Math.cos(t1) * rr, yy, Math.sin(t1) * rr);
+} else {
+lineVerts.push(Math.sin(t0) * Math.cos(a) * R, Math.cos(t0) * R, Math.sin(t0) * Math.sin(a) * R);
+lineVerts.push(Math.sin(t1) * Math.cos(a) * R, Math.cos(t1) * R, Math.sin(t1) * Math.sin(a) * R);
+}
+}
+}
+[-60, -30, 0, 30, 60].forEach(function (d) { addRing('parallel', d); });
+[0, 30, 60, 90, 120, 150].forEach(function (d) { addRing('meridian', d); });
+
+var wireGeo = new THREE.BufferGeometry();
+wireGeo.setAttribute('position', new THREE.Float32BufferAttribute(lineVerts, 3));
+var wireMat = new THREE.LineBasicMaterial({
+color: 0xD4AF37,
+transparent: true,
+opacity: 0.28
+});
+var wireMesh = new THREE.LineSegments(wireGeo, wireMat);
+globeGroup.add(wireMesh);
+
+/* Fibonacci gold dot cloud (single draw call) */
+var dotPos = new Float32Array(dotCount * 3);
+var dotCol = new Float32Array(dotCount * 3);
+var cLight = new THREE.Color(0xF1D888);
+var cGold = new THREE.Color(0xD4AF37);
+var offset = 2 / dotCount;
+var inc = Math.PI * (3 - Math.sqrt(5));
+for (var i = 0; i < dotCount; i++) {
+var y = (i * offset - 1) + offset / 2;
+var rad = Math.sqrt(Math.max(0, 1 - y * y));
+var phi = i * inc;
+var scale = R * 1.008;
+dotPos[i * 3] = Math.cos(phi) * rad * scale;
+dotPos[i * 3 + 1] = y * scale;
+dotPos[i * 3 + 2] = Math.sin(phi) * rad * scale;
+var mix = (i % 3 === 0) ? cLight : cGold;
+dotCol[i * 3] = mix.r;
+dotCol[i * 3 + 1] = mix.g;
+dotCol[i * 3 + 2] = mix.b;
+}
+var dotGeo = new THREE.BufferGeometry();
+dotGeo.setAttribute('position', new THREE.BufferAttribute(dotPos, 3));
+dotGeo.setAttribute('color', new THREE.BufferAttribute(dotCol, 3));
+var dotTex = makeDotTexture(THREE);
+var dotMat = new THREE.PointsMaterial({
+size: isSmall ? 0.062 : 0.056,
+map: dotTex,
+vertexColors: true,
+transparent: true,
+opacity: 0.9,
+depthWrite: false,
+blending: THREE.AdditiveBlending
+});
+var dotCloud = new THREE.Points(dotGeo, dotMat);
+globeGroup.add(dotCloud);
+
+/* Thin orbiting gold halo rings for clear 3D parallax */
+var haloGeo1 = new THREE.TorusGeometry(R * 1.24, 0.007, 8, isSmall ? 56 : 72);
+var haloMat1 = new THREE.MeshStandardMaterial({
+color: 0xD4AF37,
+emissive: 0x8C7226,
+emissiveIntensity: 0.4,
+metalness: 0.85,
+roughness: 0.25,
+transparent: true,
+opacity: 0.6
+});
+var halo1 = new THREE.Mesh(haloGeo1, haloMat1);
+halo1.rotation.x = Math.PI * 0.42;
+halo1.rotation.y = 0.25;
+scene.add(halo1);
+
+var haloGeo2 = new THREE.TorusGeometry(R * 1.35, 0.004, 6, isSmall ? 56 : 72);
+var haloMat2 = new THREE.MeshBasicMaterial({
+color: 0x8C7226,
+transparent: true,
+opacity: 0.35
+});
+var halo2 = new THREE.Mesh(haloGeo2, haloMat2);
+halo2.rotation.x = -Math.PI * 0.34;
+halo2.rotation.z = 0.48;
+scene.add(halo2);
+
+/* Pulsing gold "local presence" nodes */
+var nodeGeo = new THREE.SphereGeometry(0.026, 10, 8);
+var nodeMat = new THREE.MeshBasicMaterial({ color: 0xF1D888 });
+var pulseGeo = new THREE.RingGeometry(0.032, 0.048, 20);
+var pinCoords = [
+{ lat: 22, lon: 78 },  /* India */
+{ lat: 28, lon: 55 },
+{ lat: -10, lon: 130 },
+{ lat: 45, lon: -60 },
+{ lat: 5, lon: -20 },
+{ lat: -35, lon: 165 }
+];
+var pulseRings = [];
+var upNormal = new THREE.Vector3(0, 0, 1);
+pinCoords.forEach(function (p, idx) {
+var la = p.lat * Math.PI / 180;
+var lo = p.lon * Math.PI / 180;
+var nx = Math.cos(la) * Math.cos(lo);
+var ny = Math.sin(la);
+var nz = Math.cos(la) * Math.sin(lo);
+var normal = new THREE.Vector3(nx, ny, nz).normalize();
+
+var node = new THREE.Mesh(nodeGeo, nodeMat);
+node.position.copy(normal).multiplyScalar(R * 1.018);
+globeGroup.add(node);
+
+var pMat = new THREE.MeshBasicMaterial({
+color: 0xF1D888,
+side: THREE.DoubleSide,
+transparent: true,
+opacity: 0.6,
+depthWrite: false
+});
+var pMesh = new THREE.Mesh(pulseGeo, pMat);
+pMesh.position.copy(normal).multiplyScalar(R * 1.02);
+pMesh.quaternion.setFromUnitVectors(upNormal, normal);
+globeGroup.add(pMesh);
+pulseRings.push({ mesh: pMesh, mat: pMat, phase: idx * 1.1 });
+});
+
+/* ---- Sizing ---- */
+function resizeThree() {
+var rect = webglCanvas.getBoundingClientRect();
+var w = Math.max(1, Math.round(rect.width));
+var h = Math.max(1, Math.round(rect.height));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(w, h, false);
+camera.aspect = w / h;
+camera.updateProjectionMatrix();
+renderer.render(scene, camera);
+}
+
+/* ---- Touch / pointer drag with smooth inertia ---- */
+var dragging = false;
+var dragAxisDecided = false;
+var dragIsHorizontal = false;
+var activePointerId = null;
+var startX = 0, startY = 0;
+var lastX = 0, lastY = 0;
+var velY = 0, velX = 0;
+var baseRotX = 0.28;
+var autoSpinY = 0.0028;
+var desktopParallaxX = 0;
+
+function onPointerDown(e) {
+if (reduceMotion || glState.contextLost || !glState.active) return;
+if (e.target && e.target.closest('a, button')) return;
+if (e.pointerType === 'mouse' && e.button !== 0) return;
+dragging = true;
+activePointerId = e.pointerId;
+startX = lastX = e.clientX;
+startY = lastY = e.clientY;
+dragAxisDecided = (e.pointerType === 'mouse');
+dragIsHorizontal = (e.pointerType === 'mouse');
+if (e.pointerType === 'mouse') hero.classList.add('globe-dragging');
+}
+
+function onPointerMove(e) {
+if (!glState.active || reduceMotion) return;
+if (!dragging && e.pointerType === 'mouse' && window.innerWidth >= 768) {
+var nx = (e.clientX / Math.max(1, window.innerWidth)) - 0.5;
+desktopParallaxX = nx * 0.14;
+return;
+}
+if (!dragging || e.pointerId !== activePointerId) return;
+var dx = e.clientX - lastX;
+var dy = e.clientY - lastY;
+lastX = e.clientX;
+lastY = e.clientY;
+
+if (!dragAxisDecided) {
+var totalDx = Math.abs(e.clientX - startX);
+var totalDy = Math.abs(e.clientY - startY);
+if (totalDx + totalDy > 8) {
+dragAxisDecided = true;
+dragIsHorizontal = totalDx >= totalDy * 0.85;
+if (dragIsHorizontal) hero.classList.add('globe-dragging');
+} else {
+return;
+}
+}
+if (!dragIsHorizontal) return;
+
+var sens = e.pointerType === 'touch' ? 0.0075 : 0.0055;
+velY = dx * sens;
+velX = dy * sens * 0.7;
+globeGroup.rotation.y += velY;
+globeGroup.rotation.x = Math.max(-0.95, Math.min(0.95, globeGroup.rotation.x + velX));
+}
+
+function onPointerUp(e) {
+if (!dragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+dragging = false;
+activePointerId = null;
+dragAxisDecided = false;
+dragIsHorizontal = false;
+hero.classList.remove('globe-dragging');
+}
+
+hero.addEventListener('pointerdown', onPointerDown, { passive: true });
+window.addEventListener('pointermove', onPointerMove, { passive: true });
+window.addEventListener('pointerup', onPointerUp, { passive: true });
+window.addEventListener('pointercancel', onPointerUp, { passive: true });
+
+/* ---- WebGL context loss guard ---- */
+function onContextLost(e) {
+e.preventDefault();
+glState.contextLost = true;
+stopLoop();
+wrap.classList.remove('is-webgl');
+hero.classList.remove('globe-interactive', 'globe-dragging');
+drawStaticFallback();
+}
+function onContextRestored() {
+glState.contextLost = false;
+if (!reduceMotion) {
+wrap.classList.add('is-webgl');
+hero.classList.add('globe-interactive');
+resizeThree();
+syncLoop();
+}
+}
+webglCanvas.addEventListener('webglcontextlost', onContextLost, false);
+webglCanvas.addEventListener('webglcontextrestored', onContextRestored, false);
+
+/* ---- Render loop ---- */
+var lastTime = 0;
+function tick(now) {
+glState.rafId = null;
+if (document.hidden || !glState.inView || reduceMotion || glState.contextLost) return;
+
+var dt = lastTime ? Math.min((now - lastTime) / 16.6667, 2.5) : 1;
+lastTime = now;
+
+if (!dragging || !dragIsHorizontal) {
+globeGroup.rotation.y += (autoSpinY + velY) * dt;
+velY *= Math.pow(0.92, dt);
+velX *= Math.pow(0.90, dt);
+var targetX = baseRotX + desktopParallaxX;
+globeGroup.rotation.x += ((targetX - globeGroup.rotation.x) * 0.03 + velX) * dt;
+if (Math.abs(velY) < 0.00005) velY = 0;
+if (Math.abs(velX) < 0.00005) velX = 0;
+}
+
+halo1.rotation.z += 0.0014 * dt;
+halo2.rotation.y -= 0.0011 * dt;
+
+/* Slow gentle breathing pulse (well under WCAG 3 flashes/sec limit) */
+var sec = now * 0.001;
+for (var j = 0; j < pulseRings.length; j++) {
+var pr = pulseRings[j];
+var cyc = (sec * 0.52 + pr.phase) % 1;
+var s = 1 + cyc * 2.1;
+pr.mesh.scale.set(s, s, 1);
+pr.mat.opacity = (1 - cyc) * 0.58;
+}
+
+renderer.render(scene, camera);
+glState.rafId = requestAnimationFrame(tick);
+}
+
+function startLoop() {
+if (glState.rafId !== null || document.hidden || !glState.inView || reduceMotion || glState.contextLost) return;
+lastTime = 0;
+glState.rafId = requestAnimationFrame(tick);
+}
+function stopLoop() {
+if (glState.rafId === null) return;
+cancelAnimationFrame(glState.rafId);
+glState.rafId = null;
+}
+function syncLoop() {
+if (document.hidden || !glState.inView || reduceMotion || glState.contextLost) {
+stopLoop();
+} else {
+startLoop();
+}
+}
+
+glState.renderer = renderer;
+glState.resize = resizeThree;
+glState.sync = syncLoop;
+glState.stop = stopLoop;
+glState.active = true;
+
+resizeThree();
+wrap.classList.add('is-webgl');
+hero.classList.add('globe-interactive');
+syncLoop();
+}
+
+/* ---- Pause when hero is offscreen or tab is hidden ---- */
+document.addEventListener('visibilitychange', function () {
+if (glState.sync) glState.sync();
+});
+
+if ('IntersectionObserver' in window) {
+new IntersectionObserver(function (entries) {
+glState.inView = entries[0].isIntersecting;
+if (glState.sync) glState.sync();
+}, { threshold: 0.01 }).observe(hero);
+}
+
+var resizeTimer;
+window.addEventListener('resize', function () {
+clearTimeout(resizeTimer);
+resizeTimer = setTimeout(function () {
+drawStaticFallback();
+if (glState.active && glState.resize && !reduceMotion && !glState.contextLost) {
+glState.resize();
+}
+}, 150);
+}, { passive: true });
+
+function onMotionChange(e) {
+reduceMotion = !!e.matches;
+if (reduceMotion) {
+if (glState.stop) glState.stop();
+wrap.classList.remove('is-webgl');
+hero.classList.remove('globe-interactive', 'globe-dragging');
+drawStaticFallback();
+} else if (glState.active && !glState.contextLost) {
+wrap.classList.add('is-webgl');
+hero.classList.add('globe-interactive');
+if (glState.resize) glState.resize();
+if (glState.sync) glState.sync();
+} else {
+initThree();
+}
+}
+if (mqReduce) {
+if (mqReduce.addEventListener) mqReduce.addEventListener('change', onMotionChange);
+else if (mqReduce.addListener) mqReduce.addListener(onMotionChange);
+}
+
+/* Start Three.js once deferred script is ready (DOMContentLoaded fires after defer) */
+if (document.readyState === 'loading') {
+document.addEventListener('DOMContentLoaded', initThree);
+} else {
+initThree();
+}
+})();
+</script>
+
+<!-- ============================================================ -->
+<!-- INTERACTIVE 3D CARD TILT (SERVICES & PLANS)                  -->
+<!-- Lightweight pointer-driven tilt on hover and tap, with CSS   -->
+<!-- glare highlight. Zero external libraries, skipped under      -->
+<!-- prefers-reduced-motion.                                      -->
+<!-- ============================================================ -->
+<script>
+(function () {
+'use strict';
+var cards = document.querySelectorAll('.tilt-card');
+if (!cards.length) return;
+
+var mqReduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+if (mqReduce && mqReduce.matches) return;
+
+var MAX_TILT = 7.5;
+var DESKTOP_MQ = window.matchMedia ? window.matchMedia('(min-width: 1024px)') : null;
+
+cards.forEach(function (card) {
+var rect = null;
+var rafId = null;
+var resetTimer = null;
+var isPopular = card.classList.contains('popular-plan');
+
+function restY() {
+return (isPopular && DESKTOP_MQ && DESKTOP_MQ.matches) ? -16 : 0;
+}
+
+function applyTilt(clientX, clientY, isTouch) {
+if (mqReduce && mqReduce.matches) return;
+if (!rect) rect = card.getBoundingClientRect();
+if (!rect.width || !rect.height) return;
+
+var x = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+var y = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+var max = isTouch ? 6 : MAX_TILT;
+var rx = (0.5 - y) * max * 2;
+var ry = (x - 0.5) * max * 2;
+var lift = restY() - (isTouch ? 4 : 6);
+
+card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+card.style.transform = 'perspective(900px) translateY(' + lift + 'px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+card.classList.add('is-tilting');
+}
+
+function scheduleTilt(clientX, clientY, isTouch) {
+if (rafId !== null) return;
+rafId = requestAnimationFrame(function () {
+rafId = null;
+applyTilt(clientX, clientY, isTouch);
+});
+}
+
+function resetTilt() {
+clearTimeout(resetTimer);
+if (rafId !== null) {
+cancelAnimationFrame(rafId);
+rafId = null;
+}
+rect = null;
+card.classList.remove('is-tilting');
+card.style.transform = '';
+}
+
+card.addEventListener('pointerenter', function (e) {
+if (e.pointerType !== 'mouse') return;
+rect = card.getBoundingClientRect();
+}, { passive: true });
+
+card.addEventListener('pointermove', function (e) {
+if (e.pointerType !== 'mouse') return;
+scheduleTilt(e.clientX, e.clientY, false);
+}, { passive: true });
+
+card.addEventListener('pointerleave', function (e) {
+if (e.pointerType !== 'mouse') return;
+resetTilt();
+}, { passive: true });
+
+card.addEventListener('pointerdown', function (e) {
+if (e.pointerType === 'mouse') return;
+clearTimeout(resetTimer);
+rect = card.getBoundingClientRect();
+applyTilt(e.clientX, e.clientY, true);
+}, { passive: true });
+
+card.addEventListener('pointerup', function (e) {
+if (e.pointerType === 'mouse') return;
+resetTimer = setTimeout(resetTilt, 260);
+}, { passive: true });
+
+card.addEventListener('pointercancel', resetTilt, { passive: true });
+});
+})();
+</script>
+
+<!-- ============================================================ -->
+<!-- SCROLL PARALLAX FALLBACK (FOR BROWSERS WITHOUT CSS           -->
+<!-- animation-timeline: view() + animation-range: entry).        -->
+<!-- Uses IntersectionObserver + rAF-throttled passive scroll.    -->
+<!-- ============================================================ -->
+<script>
+(function () {
+'use strict';
+var supportsScrollDriven = window.CSS && CSS.supports && CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
+var mqReduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+if (supportsScrollDriven || (mqReduce && mqReduce.matches)) return;
+
+var hero = document.getElementById('home');
+if (!hero) return;
+
+var glow = hero.querySelector('.parallax-glow');
+var globeLayer = hero.querySelector('.parallax-globe');
+var dots = hero.querySelectorAll('.pixel-dot');
+var dotShifts = [28, 52, 40, 64, 34, 22];
+var active = true;
+var rafId = null;
+
+function update() {
+rafId = null;
+if (!active || (mqReduce && mqReduce.matches)) return;
+var h = hero.offsetHeight || window.innerHeight || 1;
+var progress = Math.max(0, Math.min(1, window.scrollY / h));
+if (glow) glow.style.transform = 'translate3d(0,' + (progress * 36).toFixed(1) + 'px,0)';
+if (globeLayer) globeLayer.style.transform = 'translate3d(0,' + (progress * 52).toFixed(1) + 'px,0) scale(' + (1 - progress * 0.06).toFixed(3) + ')';
+for (var i = 0; i < dots.length; i++) {
+var shift = dotShifts[i] || 32;
+dots[i].style.transform = 'translate3d(0,' + (progress * shift).toFixed(1) + 'px,0)';
+}
+}
+
+function onScroll() {
+if (rafId === null) rafId = requestAnimationFrame(update);
+}
+
+if ('IntersectionObserver' in window) {
+new IntersectionObserver(function (entries) {
+active = entries[0].isIntersecting;
+if (active) {
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+} else {
+window.removeEventListener('scroll', onScroll);
+}
+}, { threshold: 0 }).observe(hero);
+} else {
+window.addEventListener('scroll', onScroll, { passive: true });
+}
+update();
+})();
+</script>
+
+<script>
+(function () {
+var btn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu'), icon = document.getElementById('menuIcon');
+if (!btn || !menu) return;
+function setOpen(open) {
+menu.classList.toggle('hidden', !open);
+btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+icon.className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+}
+btn.addEventListener('click', function () { setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
+menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+window.addEventListener('resize', function () { if (window.innerWidth >= 768) setOpen(false); });
+})();
+</script>
+
+<script>document.querySelectorAll("i.fa-solid,i.fa-brands,i.fa-regular").forEach(function(i){i.setAttribute("aria-hidden","true");});</script>
+</body>
+</html>
